@@ -1,0 +1,83 @@
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+html {
+    font-size: 18px;
+    color: whitesmoke;
+}
+body {
+    background: #163850;
+    margin: 0;
+    display: flex;
+    flex-flow: row wrap;
+    align-content: start;
+    gap: 30px 20px;
+    height: 200vh;
+}
+h1 {
+    text-align: center;
+}
+header {
+    background: linear-gradient(#000 -20%, #4f89b3 150%);
+    padding: 0.5em 1em;
+    color: #f0f0f0;
+    /* margin-bottom: 20px; */
+    width: 100%;
+    /* height: max-content; */
+}
+nav {
+    border: 1px solid whitesmoke;
+    /* color: whitesmoke; */
+    width: 20%;
+    padding: 10px;
+    position: sticky;
+    top: 10px;
+    margin-left: 1vw;
+}
+nav > a {
+    font-style: italic;
+    cursor: pointer;
+    color: #9fe5ff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 1.1em;
+    border-bottom: 1px solid #f0f0f0;
+    border-left: 1px solid #f0f0f0;
+    padding: 5px;
+    &:visited {
+        color: #07ff26;
+    }
+    &:hover {
+        &::after {
+            content: '←';
+            position: absolute;
+            right: 2em;
+            color: #f0f0f0;
+        }
+    }
+}
+.section-links-container {
+    display: flex;
+    align-items: baseline;
+    gap: 2em;
+    /* position: absolute;
+    top: 50%;
+    right: 10%; */
+}
+.section-links-container > a {
+    text-decoration: none;
+    background: #0394fc;
+    border-radius: 30px;
+    padding: 0.5em;
+}
+main {
+    border: 1px solid whitesmoke;
+    flex: 1 1 auto;
+    padding: 1em;
+    margin-right: 1vw;
+}
+section {
+    margin-bottom: 2em;
+    position: relative;
+    border-bottom: 1px solid #f0f0f0;
+}

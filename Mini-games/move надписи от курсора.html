@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #121212;
+    overflow: hidden;
+  }
+
+  .floating-text {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #00ffcc;
+    font-family: sans-serif;
+    /* Плавное возвращение в центр */
+    transition: transform 0.1s ease-out; 
+    pointer-events: none; /* Чтобы текст не мешал движению мыши */
+  }
+</style>
+</head>
+<body>
+
+  <div class="floating-text" id="text">Xaash_dusty</div>
+
+<script>
+  const text = document.getElementById('text');
+  
+  document.addEventListener('mousemove', (e) => {
+    // Вычисляем положение мыши относительно центра экрана
+    const x = (window.innerWidth / 2 - e.pageX) / 20;
+    const y = (window.innerHeight / 2 - e.pageY) / 20;
+
+    // Сдвигаем текст
+    text.style.transform = `translate(${x}px, ${y}px)`;
+  });
+</script>
+
+</body>
+</html>
