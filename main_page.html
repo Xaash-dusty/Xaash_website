@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
     <link href="main_style.css" rel="stylesheet" />
     <title>Xaash_website</title>
   </head>
@@ -15,46 +22,87 @@
       </p>
     </header>
 
-    <nav>
+    <nav class="navigation-links-container">
       <h3 class="nav-title">Navigation</h3>
       <!-- <hr /> -->
-      <a href="#site-title">Home</a>
-      <a href="#test-page">Test Page</a>
-      <a href="#lightbox-gallery">Lightbox Gallery</a>
-      <a href="#rock-paper-scissors-game">Rock Paper Scissors Game</a>
-      <a href="#football-team-viewing">Football Team Viewing</a>
+      <a href="#site-title" class="navigation-link">Home</a>
+      <a href="#test-page" class="navigation-link">Test Page</a>
+      <a href="#lightbox-gallery" class="navigation-link">Lightbox Gallery</a>
+      <a href="#rock-paper-scissors-game" class="navigation-link"
+        >Rock Paper Scissors Game</a
+      >
+      <a href="#football-team-viewing" class="navigation-link"
+        >Football Team Viewing</a
+      >
+      <a href="#learning-js" class="navigation-link"
+        >Learning JS</a
+      >
     </nav>
     <main>
       <section>
         <h3 id="test-page">Test Page</h3>
-        <div class="section-links-container">
-          <p>The test page is required for testing various functions</p>
-          <a href="./TEST-SITE/index.html">Page</a>
-          <a href="./TEST-SITE">Page folder</a>
+        <div class="section-links-paragraph-container">
+          <p class="section-paragraph">
+            The test page is required for testing various functions
+          </p>
+          <div class="section-links-container">
+            <a href="./TEST-SITE/index.html" class="section-link">Page</a>
+            <a href="./TEST-SITE" class="section-link">Page folder</a>
+          </div>
         </div>
       </section>
       <section>
         <h3 id="lightbox-gallery">Lightbox Gallery</h3>
-        <div class="section-links-container">
-          <p>The program for viewing different images in lightbox format</p>
-          <a href="./Lightbox_gallery/gallery.html">Page</a>
-          <a href="./Lightbox_gallery">Page folder</a>
+        <div class="section-links-paragraph-container">
+          <p class="section-paragraph">
+            The program for viewing different images in lightbox format
+          </p>
+          <div class="section-links-container">
+            <a href="./Lightbox_gallery/gallery.html" class="section-link"
+              >Page</a
+            >
+            <a href="./Lightbox_gallery" class="section-link">Page folder</a>
+          </div>
         </div>
       </section>
       <section>
         <h3 id="rock-paper-scissors-game">Rock Paper Scissors Game</h3>
-        <div class="section-links-container">
-          <p>The interesting game with simple rules</p>
-          <a href="./Mini-games/Rock_Paper_Scissors/index.html">Page</a>
-          <a href="./Mini-games/Rock_Paper_Scissors">Page folder</a>
+        <div class="section-links-paragraph-container">
+          <p class="section-paragraph">
+            The interesting game with simple rules
+          </p>
+          <div class="section-links-container">
+            <a
+              href="./Mini-games/Rock_Paper_Scissors/index.html"
+              class="section-link"
+              >Page</a
+            >
+            <a href="./Mini-games/Rock_Paper_Scissors" class="section-link"
+              >Page folder</a
+            >
+          </div>
         </div>
       </section>
       <section>
         <h3 id="football-team-viewing">Football Team Viewing</h3>
-        <div class="section-links-container">
-          <p>The programm for viewing some filtered team cards</p>
-          <a href="./Team_viewing/index.html">Page</a>
-          <a href="./Team_viewing">Page folder</a>
+        <div class="section-links-paragraph-container">
+          <p class="section-paragraph">
+            The programm for viewing some filtered team cards
+          </p>
+          <div class="section-links-container">
+            <a href="./Team_viewing/index.html" class="section-link">Page</a>
+            <a href="./Team_viewing" class="section-link">Page folder</a>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h3 id="learning-js">Learning JS</h3>
+        <div class="section-links-paragraph-container">
+          <p class="section-paragraph">This page is used for testing js</p>
+          <div class="section-links-container">
+            <a href="./Learning-js/index.html" class="section-link">Page</a>
+            <a href="./Learning-js/" class="section-link">Page folder</a>
+          </div>
         </div>
       </section>
     </main>
