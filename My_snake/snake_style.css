@@ -1,0 +1,26 @@
+*, ::before, ::after {
+    box-sizing: border-box;
+}
+body {
+    background: #b7b7bd;
+    color: #f0f0f0;
+}
+/* main {
+    background: radial-gradient(#4249ff, #3035bf);
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    transform: translate(0, -50%);
+    width: 70vw;
+    height: 90vh;
+} */
+#field {
+    border: 1px solid;
+    background: radial-gradient(#4249ff, #3035bf);
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    transform: translate(0, -50%);
+    /* width: 70vw;
+    height: 90vh; */
+}
