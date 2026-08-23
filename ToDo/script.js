@@ -1,3 +1,53 @@
+function isCorrectTaskName(name) {
+  //TODO
+  if (name.length > 35) {
+    console.warn(`The ${name} too long (${name.length})`);
+    showNotification(
+      createNotification("error", `The ${name} too long (${name.length})`),
+    );
+    return false;
+  } else if (name === "") {
+    console.warn(`The task cannot be an empty string`);
+    showNotification(
+      createNotification("error", `The task cannot be an empty string`),
+    );
+    return false;
+  }
+  return true;
+}
+// ______________________________________
+
+const tasks = [];
+let selectedTask = null;
+const body = document.querySelector("body");
+
+const inputTask = document.getElementById("addition-tasks__input-task");
+const ulTasks = document.getElementById("tasks__list");
+const sectionTasks = document.getElementById("section__tasks");
+
+inputTask.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addTask();
+});
+
+function addTask() {
+  const name = inputTask.value.trim();
+  if (!isCorrectTaskName(name)) return;
+
+  if (tasks.find((t) => t.name === name.toLowerCase())) {
+    console.warn(`Tasks already have the ${name.toLowerCase()}!`);
+    return;
+  }
+  const newTask = createListItem(name);
+  ulTasks.appendChild(newTask);
+  tasks.push({ name: name.toLowerCase(), description: "" });
+  newTask.click();
+  taskContentDescription.focus;
+  showNotification(
+    createNotification("info", `The task "${name}" successfully added`),
+  );
+  if (tasks.length > 10) sectionTasks.style.overflowY = "scroll";
+}
+
 function createListItem(text) {
   const newTask = document.createElement("li");
   newTask.classList.add("list__item");
@@ -17,23 +67,6 @@ function createListItem(text) {
   return newTask;
 }
 
-function addTask() {
-  const name = inputTask.value.trim();
-  if (!isCorrectTaskName(name)) return;
-
-  if (tasks.find((t) => t.name === name.toLowerCase())) {
-    console.warn(`Tasks already have the ${name.toLowerCase()}!`);
-    return;
-  }
-  const newTask = createListItem(name);
-  ulTasks.appendChild(newTask);
-  tasks.push({ name: name.toLowerCase(), description: "" });
-  newTask.click();
-  taskContentDescription.focus;
-  renderNotification("info", `The task "${name}" successfully added`);
-  if (tasks.length > 10) sectionTasks.style.overflowY = "scroll";
-}
-
 function deleteTask(task) {
   if (task.textContent.toLowerCase() === selectedTask.name)
     taskContent.style.display = "none";
@@ -48,76 +81,7 @@ function deleteTask(task) {
   if (tasks.length <= 10) sectionTasks.style.overflowY = "hidden";
 }
 
-function selectTask(e) {
-  const isLi = e.target.closest("li");
-  const isBtn = e.target.closest("img");
-  if (!isLi || isBtn) return;
-
-  confirmDescription();
-  // const previusSelectedTask = selectedTask;
-  selectedTask = tasks.find(
-    (t) => t.name === e.target.textContent.toLowerCase(),
-  );
-  console.log(selectedTask);
-  // if (sectionTasks === previusSelectedTask)
-
-  taskContent.style.display = "block";
-  taskContentName.textContent = e.target.textContent;
-  taskContentDescription.value = selectedTask.description;
-}
-
-function confirmDescription(
-  value = taskContentDescription.value,
-  name = taskContentName.textContent,
-) {
-  if (selectedTask === null) return;
-  selectedTask.description = value;
-  confirmBtn.classList.remove("task-content__confirm--active");
-  renderNotification(
-    "success",
-    `Task description "${name}" has been updated successfully`,
-  );
-}
-
-function isCorrectTaskName(name) {
-  //TODO
-  if (name === "" || name.length > 35) {
-    console.warn(`-${name}-`);
-    return false;
-  }
-  return true;
-}
-
-function renderNotification(type = "info", message = "Please Note") {
-  notification.className = "";
-  const feature = `notification--${type}`;
-  notification.classList.add(feature);
-  notificationType.textContent = type[0].toLocaleUpperCase() + type.slice(1);
-  notificationMessage.textContent = message;
-
-  notification.style.transform = "translateX(0)";
-  setTimeout(() => {
-    notification.style.transform = "translateX(-200%)";
-  }, 5000);
-}
-// ______________________________________
-
-const tasks = [];
-let selectedTask = null;
-const notification = document.getElementById("notification");
-const notificationType = document.getElementById("notification__type");
-const notificationMessage = document.getElementById("notification__message");
-
-//Adding new task with key 'Enter'
-const inputTask = document.getElementById("addition-tasks__input-task");
-const ulTasks = document.getElementById("tasks__list");
-const sectionTasks = document.getElementById("section__tasks");
-
-inputTask.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") addTask();
-});
-
-//Adding new task with post btn
+//Adding new task by using post btn
 const btnPost = document.getElementById("addition-tasks__btn-post");
 btnPost.addEventListener("click", addTask);
 
@@ -127,16 +91,90 @@ const taskContentDescription = document.getElementById(
   "task-content__description",
 );
 ulTasks.addEventListener("click", (e) => {
-  selectTask(e);
+  const isLi = e.target.closest("li");
+  const isBtn = e.target.closest("img");
+  if (!isLi || isBtn) return;
+
+  selectTask(e.target.textContent);
 });
+
+function selectTask(taskName) {
+  const previousSelectedTask = { ...selectedTask };
+  selectedTask = { ...tasks.find((t) => t.name === taskName.toLowerCase()) };
+  console.log(
+    `Previous Task: ${JSON.stringify(previousSelectedTask)}\nCurrent Task: ${JSON.stringify(selectedTask)}`,
+  );
+  if (
+    selectedTask.name !== previousSelectedTask.name &&
+    Object.keys(previousSelectedTask).length !== 0 &&
+    !confirmBtn.disabled
+  )
+    confirmDescription(previousSelectedTask);
+
+  taskContent.style.display = "block";
+  taskContentName.textContent = taskName;
+  console.log(`Selected Task: ${JSON.stringify(selectedTask)}`);
+  taskContentDescription.value = selectedTask.description;
+}
 
 const confirmBtn = document.getElementById("task-content__confirm");
 
 taskContentDescription.addEventListener("input", () => {
   confirmBtn.classList.add("task-content__confirm--active");
+  confirmBtn.disabled = false;
 });
 confirmBtn.addEventListener("click", () => {
   confirmDescription();
+});
+
+function confirmDescription(
+  task = selectedTask,
+  value = taskContentDescription.value,
+  name = taskContentName.textContent,
+) {
+  if (task === null) return;
+  task.description = value;
+  const targetTask = tasks.find((t) => t.name === task.name);
+  if (targetTask) targetTask.description = task.description;
+  console.log(task, value, tasks);
+  confirmBtn.classList.remove("task-content__confirm--active");
+  confirmBtn.disabled = true;
+  showNotification(
+    createNotification(
+      "success",
+      `Task description "${name}" has been updated successfully`,
+    ),
+  );
+}
+
+function createNotification(type = "info", message = "Please Note") {
+  const notif = document.createElement("div");
+  notif.setAttribute("class", `notification notification--${type}`);
+  notif.innerHTML = `<h2 class="notification__type notification__type--${type}">${type[0].toLocaleUpperCase() + type.slice(1)}</h2>
+  <p class="notification__message notification__message--${type}">${message}</p>`;
+  return notif;
+}
+
+function showNotification(notif) {
+  body.append(notif);
+  setTimeout(() => {
+    notif.style.transform = "translateX(0)";
+    console.info(`New Notification!\n${notif.textContent}`);
+    setTimeout(() => {
+      notif.style.transform = "translateX(-200%)";
+    }, 5000);
+    setTimeout(() => {
+      notif.remove();
+    }, 6000);
+  }, 500);
+}
+
+const backShadow = document.getElementById("back-shadow");
+document.addEventListener("mousemove", (e) => {
+  const x = e.clientX;
+  const y = e.clientY;
+  backShadow.style.left = x + "px";
+  backShadow.style.top = y + "px";
 });
 
 addTask();
