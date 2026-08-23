@@ -3,13 +3,13 @@ function isCorrectTaskName(name) {
   if (name.length > 35) {
     console.warn(`The ${name} too long (${name.length})`);
     showNotification(
-      createNotification("error", `The ${name} too long (${name.length})`),
+      createNotification("error", `The name is <b>too long</b> (${name.length} symbols)`),
     );
     return false;
   } else if (name === "") {
     console.warn(`The task cannot be an empty string`);
     showNotification(
-      createNotification("error", `The task cannot be an empty string`),
+      createNotification("error", `The task cannot be an <b>empty string</b>`),
     );
     return false;
   }
@@ -26,15 +26,19 @@ const ulTasks = document.getElementById("tasks__list");
 const sectionTasks = document.getElementById("section__tasks");
 
 inputTask.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") addTask();
+  if (e.key === "Enter") addTask(inputTask.value.trim());
 });
 
-function addTask() {
-  const name = inputTask.value.trim();
+//Adding new task by using post btn
+const btnPost = document.getElementById("addition-tasks__btn-post");
+btnPost.addEventListener("click", () => addTask(inputTask.value.trim()));
+
+function addTask(name) {
   if (!isCorrectTaskName(name)) return;
 
-  if (tasks.find((t) => t.name === name.toLowerCase())) {
-    console.warn(`Tasks already have the ${name.toLowerCase()}!`);
+  const duplicate = tasks.find((t) => t.name === name.toLowerCase());
+  if (duplicate) {
+    showNotification(createNotification('warning', `Tasks <b>already have</b> the task ${duplicate.name}`));
     return;
   }
   const newTask = createListItem(name);
@@ -43,7 +47,7 @@ function addTask() {
   newTask.click();
   taskContentDescription.focus;
   showNotification(
-    createNotification("info", `The task "${name}" successfully added`),
+    createNotification("info", `The task "${name}" successfully <b>added</b>`),
   );
   if (tasks.length > 10) sectionTasks.style.overflowY = "scroll";
 }
@@ -56,6 +60,7 @@ function createListItem(text) {
   const iconDel = document.createElement("img");
   iconDel.src = "./basket_2.svg";
   iconDel.role = "button";
+  iconDel.tabIndex = 0;
   iconDel.classList.add("item__btn-del");
 
   newTask.appendChild(iconDel);
@@ -63,7 +68,9 @@ function createListItem(text) {
   iconDel.addEventListener("click", () => {
     deleteTask(newTask);
   });
-
+  iconDel.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') deleteTask(newTask)
+  })
   return newTask;
 }
 
@@ -77,13 +84,9 @@ function deleteTask(task) {
   );
   tasks.splice(index, 1);
   console.log(task.textContent);
-  tasks.forEach((t) => console.log(t));
+  showNotification(createNotification('success', `The task "${task.textContent}" successfully <b>deleted</b>`))
   if (tasks.length <= 10) sectionTasks.style.overflowY = "hidden";
 }
-
-//Adding new task by using post btn
-const btnPost = document.getElementById("addition-tasks__btn-post");
-btnPost.addEventListener("click", addTask);
 
 const taskContent = document.getElementById("control__task-content");
 const taskContentName = document.getElementById("task-content__name");
@@ -101,8 +104,9 @@ ulTasks.addEventListener("click", (e) => {
 function selectTask(taskName) {
   const previousSelectedTask = { ...selectedTask };
   selectedTask = { ...tasks.find((t) => t.name === taskName.toLowerCase()) };
+  if (previousSelectedTask.name === selectedTask.name) return;
   console.log(
-    `Previous Task: ${JSON.stringify(previousSelectedTask)}\nCurrent Task: ${JSON.stringify(selectedTask)}`,
+    `Current Selected Task: ${JSON.stringify(selectedTask)}`,
   );
   if (
     selectedTask.name !== previousSelectedTask.name &&
@@ -113,7 +117,6 @@ function selectTask(taskName) {
 
   taskContent.style.display = "block";
   taskContentName.textContent = taskName;
-  console.log(`Selected Task: ${JSON.stringify(selectedTask)}`);
   taskContentDescription.value = selectedTask.description;
 }
 
@@ -136,13 +139,13 @@ function confirmDescription(
   task.description = value;
   const targetTask = tasks.find((t) => t.name === task.name);
   if (targetTask) targetTask.description = task.description;
-  console.log(task, value, tasks);
+  console.log(task);
   confirmBtn.classList.remove("task-content__confirm--active");
   confirmBtn.disabled = true;
   showNotification(
     createNotification(
       "success",
-      `Task description "${name}" has been updated successfully`,
+      `Task description "${name}" has been <b>updated</b> successfully`,
     ),
   );
 }
@@ -159,7 +162,7 @@ function showNotification(notif) {
   body.append(notif);
   setTimeout(() => {
     notif.style.transform = "translateX(0)";
-    console.info(`New Notification!\n${notif.textContent}`);
+    // console.info(`New Notification!\n${notif.textContent}`);
     setTimeout(() => {
       notif.style.transform = "translateX(-200%)";
     }, 5000);
@@ -177,4 +180,4 @@ document.addEventListener("mousemove", (e) => {
   backShadow.style.top = y + "px";
 });
 
-addTask();
+addTask('Test');

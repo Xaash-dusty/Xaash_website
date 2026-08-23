@@ -19,7 +19,6 @@
   --border-color-level-1: #333233;
   --border-color-level-2: #404040;
 
-
   --success-bg-color: #007a04;
   --success-text-color: #e4e4e4;
 
@@ -35,9 +34,14 @@
 
 ::selection {
   background: #007a04;
+  color: #ab005c;
 }
-.notification--success::selection, .notification--success ::selection {
-  background: blue;
+.notification--success ::selection {
+  background: #7f5e0a;
+  color: #f0f0f0;
+}
+.item__btn-del::selection {
+  background: color-mix(in srgb, var(--bg-color-level-2) 70%, transparent);
 }
 
 body {
@@ -72,8 +76,26 @@ body {
 
 #tasks__title {
   text-align: center;
-  font-size: 2em;
+  font-size: 2.4em;
   color: var(--text-color-level-1);
+  cursor: pointer;
+  font-weight: 800;
+  position: relative;
+  /* letter-spacing: -0.03em; */
+}
+
+#tasks__title span {
+  display: inline-block;
+  /* transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35 ease,
+    text-shadow 0.35s ease; */
+  transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+#tasks__title span:hover {
+  transform: scale(1.18) translateY(-6px);
+  color: #fff;
+  text-shadow: 0 0 12px var(--text-color-level-2);
 }
 
 #tasks__list {
@@ -186,6 +208,7 @@ body {
   padding: 0 1em 1em;
   width: 100%;
   height: 100%;
+  position: relative;
 }
 
 #task-content__name {
@@ -194,12 +217,18 @@ body {
 }
 
 #task-content__description {
+  font-size: 1.25rem;
+  font-style: italic;
   background: transparent;
   width: 100%;
-  max-width: 100%;
+  min-height: 200px;
   height: 70%;
-  max-height: 70%;
+  max-height: 450px;
   color: var(--text-color-level-1);
+  padding: 1em;
+  border-bottom-left-radius: 7.5em 5em;
+  resize: vertical;
+  /* position: relative; */
 }
 
 #task-content__confirm {
@@ -209,9 +238,11 @@ body {
   font-size: 1em;
   padding: 1em 3em;
   z-index: 1;
+  width: max-content;
   position: relative;
   left: 100%;
-  transform: translate(-100%, 20%);
+  transform: translate(-100%);
+  margin-top: 1em;
   transition: color 0.45s ease;
 }
 
