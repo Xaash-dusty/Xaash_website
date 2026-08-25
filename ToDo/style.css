@@ -274,7 +274,7 @@ body {
   padding: 1.5em 2em;
   min-width: 25dvw;
   max-width: 35dvw;
-  transition: all 0.5s ease;
+  transition: transform 0.5s ease;
   transform: translateX(-200%);
 }
 

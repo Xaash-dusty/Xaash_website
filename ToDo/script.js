@@ -3,7 +3,10 @@ function isCorrectTaskName(name) {
   if (name.length > 35) {
     console.warn(`The ${name} too long (${name.length})`);
     showNotification(
-      createNotification("error", `The name is <b>too long</b> (${name.length} symbols)`),
+      createNotification(
+        "error",
+        `The name is <b>too long</b> (${name.length} symbols)`,
+      ),
     );
     return false;
   } else if (name === "") {
@@ -38,7 +41,12 @@ function addTask(name) {
 
   const duplicate = tasks.find((t) => t.name === name.toLowerCase());
   if (duplicate) {
-    showNotification(createNotification('warning', `Tasks <b>already have</b> the task ${duplicate.name}`));
+    showNotification(
+      createNotification(
+        "warning",
+        `Tasks <b>already have</b> the task "${duplicate.name}"`,
+      ),
+    );
     return;
   }
   const newTask = createListItem(name);
@@ -55,6 +63,7 @@ function addTask(name) {
 function createListItem(text) {
   const newTask = document.createElement("li");
   newTask.classList.add("list__item");
+  newTask.tabIndex = 0;
   newTask.textContent = text;
 
   const iconDel = document.createElement("img");
@@ -65,13 +74,32 @@ function createListItem(text) {
 
   newTask.appendChild(iconDel);
 
-  iconDel.addEventListener("click", () => {
-    deleteTask(newTask);
-  });
-  iconDel.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') deleteTask(newTask)
-  })
+  attachHandlersToListItem(newTask, iconDel);
+
   return newTask;
+}
+
+function attachHandlersToListItem(task, iconDel) {
+  iconDel.addEventListener("click", () => {
+    deleteTask(task);
+  });
+  iconDel.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") deleteTask(task);
+  });
+
+  task.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") selectTask(task.textContent);
+    if (e.key === "Delete") deleteTask(task);
+    const currentFocusedEl = document.activeElement;
+    if (e.key === "ArrowDown") {
+      console.log(currentFocusedEl.textContent.toLowerCase());
+      const focusedTaskIndex = tasks.findIndex((t) => {
+        t.name === currentFocusedEl.textContent.toLowerCase();
+      }); //ToDo
+      console.log(focusedTaskIndex);
+      console.log(tasks[focusedTaskIndex + 1]);
+    }
+  });
 }
 
 function deleteTask(task) {
@@ -83,8 +111,13 @@ function deleteTask(task) {
     ({ name }) => name === task.textContent.toLowerCase(),
   );
   tasks.splice(index, 1);
-  console.log(task.textContent);
-  showNotification(createNotification('success', `The task "${task.textContent}" successfully <b>deleted</b>`))
+  console.log(`${task.textContent} successfully deleted`);
+  showNotification(
+    createNotification(
+      "success",
+      `The task "${task.textContent}" successfully <b>deleted</b>`,
+    ),
+  );
   if (tasks.length <= 10) sectionTasks.style.overflowY = "hidden";
 }
 
@@ -105,9 +138,7 @@ function selectTask(taskName) {
   const previousSelectedTask = { ...selectedTask };
   selectedTask = { ...tasks.find((t) => t.name === taskName.toLowerCase()) };
   if (previousSelectedTask.name === selectedTask.name) return;
-  console.log(
-    `Current Selected Task: ${JSON.stringify(selectedTask)}`,
-  );
+  console.log(`Current Selected Task: ${JSON.stringify(selectedTask)}`);
   if (
     selectedTask.name !== previousSelectedTask.name &&
     Object.keys(previousSelectedTask).length !== 0 &&
@@ -150,7 +181,11 @@ function confirmDescription(
   );
 }
 
+let notifAmount = 0;
+
 function createNotification(type = "info", message = "Please Note") {
+  notifAmount++;
+  console.log(notifAmount);
   const notif = document.createElement("div");
   notif.setAttribute("class", `notification notification--${type}`);
   notif.innerHTML = `<h2 class="notification__type notification__type--${type}">${type[0].toLocaleUpperCase() + type.slice(1)}</h2>
@@ -160,15 +195,17 @@ function createNotification(type = "info", message = "Please Note") {
 
 function showNotification(notif) {
   body.append(notif);
+  // notif.style.transform = "translateX(-200%)";
   setTimeout(() => {
     notif.style.transform = "translateX(0)";
     // console.info(`New Notification!\n${notif.textContent}`);
     setTimeout(() => {
       notif.style.transform = "translateX(-200%)";
+      notif.addEventListener("transitionend", () => {
+        notif.remove();
+        notifAmount--;
+      });
     }, 5000);
-    setTimeout(() => {
-      notif.remove();
-    }, 6000);
   }, 500);
 }
 
@@ -180,4 +217,4 @@ document.addEventListener("mousemove", (e) => {
   backShadow.style.top = y + "px";
 });
 
-addTask('Test');
+addTask("Test");
