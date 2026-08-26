@@ -275,7 +275,7 @@ body {
   min-width: 25dvw;
   max-width: 35dvw;
   transition: transform 0.5s ease;
-  transform: translateX(-200%);
+  transform: translateX(-110%);
 }
 
 .notification__type {
@@ -291,22 +291,55 @@ body {
 .notification--success {
   background: var(--success-bg-color);
   color: var(--success-text-color);
-  z-index: 2;
+  /* z-index: 2; */
 }
 .notification--error {
   background: var(--error-bg-color);
   color: var(--error-text-color);
-  z-index: 4;
+  /* z-index: 4; */
 }
 .notification--warning {
   background: var(--warning-bg-color);
   color: var(--warning-text-color);
-  z-index: 3;
+  /* z-index: 3; */
 }
 .notification--info {
   background: var(--info-bg-color);
   color: var(--info-text-color);
+  /* z-index: 1; */
+}
+
+#restore-trash {
+  position: fixed;
+  bottom: 1%;
+  left: 1%;
+  display: flex;
   z-index: 1;
+}
+#restore-trash__icon {
+  position: relative;
+  align-self: end;
+  width: 60px;
+  height: 60px;
+}
+#restore-trash__list {
+  position: relative;
+  background: var(--bg-color-level-3);
+  border: 2px solid var(--border-color-level-2);
+  color: var(--text-color-level-2);
+  min-width: 200px;
+  min-height: 150px;
+  margin: 0 0 30px 0;
+  display: none;
+}
+.restore-trash__item {
+  margin-bottom: 0.5em;
+  font-size: 1.25em;
+  display: flex;
+  align-items: end;
+}
+.restore-trash__item:first-child {
+  margin-top: 10px;
 }
 
 #back-shadow {
