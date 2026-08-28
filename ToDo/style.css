@@ -16,8 +16,9 @@
   --text-color-level-2: #adadad;
   --text-color-level-3: #7f7f7f;
 
-  --border-color-level-1: #333233;
-  --border-color-level-2: #404040;
+  --border-color-level-1: #545154;
+  --border-color-level-2: #333233;
+  --border-color-level-3: #404040;
 
   --success-bg-color: #007a04;
   --success-text-color: #e4e4e4;
@@ -61,7 +62,7 @@ body {
 }
 
 #section__tasks {
-  border: 4px solid var(--border-color-level-1);
+  border: 4px solid var(--border-color-level-2);
   background: transparent;
   border-radius: 20px;
   flex: 3;
@@ -117,6 +118,7 @@ body {
   align-items: center;
   height: 2em;
   position: relative;
+  cursor: pointer;
 }
 
 .item__btn-del {
@@ -137,7 +139,7 @@ body {
   align-items: start;
   justify-content: start;
   margin-right: 6em;
-  border: 4px solid var(--border-color-level-1);
+  border: 4px solid var(--border-color-level-2);
   transition: border 0.3s linear;
 }
 
@@ -167,7 +169,7 @@ body {
   padding-left: 1em;
   padding-bottom: 1em;
   margin-top: 1em;
-  border-bottom: 2px solid var(--border-color-level-1);
+  border-bottom: 2px solid var(--border-color-level-2);
 }
 
 #addition-tasks__label-task {
@@ -178,7 +180,7 @@ body {
 
 #addition-tasks__input-task {
   background: var(--bg-color-level-3);
-  border: 3px solid var(--border-color-level-2);
+  border: 3px solid var(--border-color-level-3);
   border-radius: 1em;
   height: 2.75em;
   width: clamp(100px, 400px, 50%);
@@ -188,7 +190,7 @@ body {
 }
 
 #addition-tasks__btn-post {
-  border: 3px solid var(--border-color-level-2);
+  border: 3px solid var(--border-color-level-3);
   border-radius: 0.5em;
   height: 2.75em;
   width: clamp(80px, 15%, 120px);
@@ -224,16 +226,23 @@ body {
   min-height: 200px;
   height: 70%;
   max-height: 450px;
-  color: var(--text-color-level-1);
-  padding: 1em;
-  border-bottom-left-radius: 7.5em 5em;
+  color: var(--text-color-level-3);
+  padding: 1em 0.5em;
+  border-bottom-left-radius: 5em 3em;
   resize: vertical;
+  transition: color 0.5s ease;
   /* position: relative; */
+}
+#task-content__description:focus {
+  color: var(--text-color-level-1);
+}
+#task-content__description::selection {
+  background: var(--muted-event-color);
 }
 
 #task-content__confirm {
   color: var(--text-color-level-3);
-  border: 1px solid var(--border-color-level-2);
+  border: 1px solid var(--border-color-level-3);
   background: transparent;
   font-size: 1em;
   padding: 1em 3em;
@@ -259,6 +268,7 @@ body {
 
 #task-content__confirm.task-content__confirm--active {
   color: var(--text-color-level-1);
+  cursor: pointer;
 }
 
 #task-content__confirm.task-content__confirm--active::before {
@@ -276,6 +286,7 @@ body {
   max-width: 35dvw;
   transition: transform 0.5s ease;
   transform: translateX(-110%);
+  box-shadow: -5px -5px 20px 3px var(--bg-color-level-1) inset;
 }
 
 .notification__type {
@@ -309,36 +320,49 @@ body {
   /* z-index: 1; */
 }
 
-#restore-trash {
+#trash-container {
   position: fixed;
   bottom: 1%;
   left: 1%;
   display: flex;
   z-index: 1;
 }
-#restore-trash__icon {
+#trash__icon {
   position: relative;
   align-self: end;
   width: 60px;
   height: 60px;
 }
-#restore-trash__list {
+#trash__list {
   position: relative;
   background: var(--bg-color-level-3);
-  border: 2px solid var(--border-color-level-2);
+  border: 2px solid var(--border-color-level-1);
   color: var(--text-color-level-2);
   min-width: 200px;
   min-height: 150px;
   margin: 0 0 30px 0;
+  padding: 0 1em;
   display: none;
 }
-.restore-trash__item {
+.trash__item {
   margin-bottom: 0.5em;
-  font-size: 1.25em;
+  border-bottom: 1px solid var(--text-color-level-2);
   display: flex;
   align-items: end;
 }
-.restore-trash__item:first-child {
+.trash-task__paragraph {
+  font-size: 1.25em;
+  margin: 0;
+  margin-right: auto;
+  padding: 0;
+}
+/* .trash-task__restore {
+
+}
+.trash-task__remove {
+
+} */
+.trash__item:first-child {
   margin-top: 10px;
 }
 

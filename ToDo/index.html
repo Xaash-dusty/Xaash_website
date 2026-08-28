@@ -34,14 +34,14 @@
 
         <div id="control__task-content">
           <h2 id="task-content__name">Name</h2>
-          <textarea id="task-content__description"></textarea>
+          <textarea id="task-content__description" aria-label="Task description" placeholder="Write a description"></textarea>
           <button id="task-content__confirm" disabled>Confirm Changes</button>
         </div>
       </section>
 
-      <div id="restore-trash">
-        <img src="./restore_from_trash_2.svg" alt="Restore From Trash" id="restore-trash__icon" role='button' tabindex="0">
-        <ul id="restore-trash__list"></ul>
+      <div id="trash-container">
+        <img id="trash__icon" src="./restore_from_trash_2.svg" alt="Restore From Trash" role='button' tabindex="0" aria-controls="trash__list" aria-expanded="false">
+        <ul id="trash__list"></ul>
       </div>
 
       <div id="back-shadow"></div>

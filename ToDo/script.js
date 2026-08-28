@@ -40,8 +40,9 @@ activateOnEnter(inputTask, () => addTask(inputTask.value.trim()));
 const btnPost = document.getElementById("addition-tasks__btn-post");
 btnPost.addEventListener("click", () => addTask(inputTask.value.trim()));
 
-function addTask(taskName) {
+function addTask(taskName, description = "") {
   if (!isCorrectTaskName(taskName)) return;
+  if (event && event.key === "Enter") event.preventDefault();
   const duplicate = tasks.find((t) => t.name === taskName.toLowerCase());
   if (duplicate) {
     showNotification(
@@ -52,28 +53,32 @@ function addTask(taskName) {
     );
     return;
   }
-  const newTask = createListItem(taskName);
+  const newTask = createTask(taskName);
   ulTasks.appendChild(newTask);
-  tasks.push({ name: taskName.toLowerCase(), description: "" });
-  selectTask(newTask.textContent)
-  taskContentDescription.focus;
+  tasks.push({ name: taskName.toLowerCase(), description: description });
+  selectTask(taskName);
+  taskContentDescription.focus();
   showNotification(
-    createNotification("info", `The task "${taskName}" successfully <b>added</b>`),
+    createNotification(
+      "info",
+      `The task "${taskName}" successfully <b>added</b>`,
+    ),
   );
   if (tasks.length > 10) sectionTasks.style.overflowY = "scroll";
 }
 
-function createListItem(text) {
+function createTask(text) {
   const newTask = document.createElement("li");
   newTask.classList.add("list__item");
   newTask.tabIndex = 0;
   newTask.textContent = text;
 
   const iconDel = document.createElement("img");
+  iconDel.classList.add("item__btn-del");
   iconDel.src = "./basket_2.svg";
   iconDel.role = "button";
   iconDel.tabIndex = 0;
-  iconDel.classList.add("item__btn-del");
+  iconDel.setAttribute("aria-label", "Move the task to the trash");
 
   newTask.appendChild(iconDel);
 
@@ -129,23 +134,31 @@ function deleteTask(taskEl) {
 
 function createTaskToTrash(taskEl) {
   const taskToTrash = document.createElement("li");
-  taskToTrash.classList.add("restore-trash__item");
-  taskToTrash.textContent = taskEl.textContent;
-  const restoreIcon = document.createElement("img");
-  restoreIcon.src = "./restore_icon.svg";
-  restoreIcon.alt = "Restore task";
-  const completelyRemove = document.createElement('img');
-  completelyRemove.src = './full_delete.svg';
-  completelyRemove.alt = 'Completely remove';
-  taskToTrash.append(restoreIcon, completelyRemove);
+  taskToTrash.classList.add("trash__item");
+  const paragraph = document.createElement("p");
+  paragraph.classList.add("trash-task__paragraph");
+  paragraph.textContent = taskEl.textContent;
+  const restore = document.createElement("img");
+  restore.classList.add("trash-task__restore");
+  restore.src = "./restore_icon.svg";
+  restore.alt = "Restore task";
+  restore.role = "button";
+  restore.tabIndex = 0;
+  restore.setAttribute("aria-label", "Restore");
+  const remove = document.createElement("img");
+  remove.classList.add("trash-task__remove");
+  remove.src = "./full_delete.svg";
+  remove.alt = "Completely remove";
+  remove.role = "button";
+  remove.tabIndex = 0;
+  remove.setAttribute("aria-label", "Remove");
+  taskToTrash.append(paragraph, restore, remove);
 
-  restoreIcon.addEventListener("click", () => restoreTask(taskToTrash));
-  activateOnEnter(restoreIcon, () => restoreTask(taskToTrash));
+  restore.addEventListener("click", () => restoreTask(taskToTrash));
+  activateOnEnter(restore, () => restoreTask(taskToTrash));
 
-  completelyRemove.addEventListener("click", () =>
-    completelyRemoveHandler(taskToTrash),
-  );
-  activateOnEnter(completelyRemove, () => completelyRemoveHandler(taskToTrash));
+  remove.addEventListener("click", () => completelyRemoveHandler(taskToTrash));
+  activateOnEnter(remove, () => completelyRemoveHandler(taskToTrash));
 
   return taskToTrash;
 }
@@ -154,7 +167,7 @@ function completelyRemoveHandler(taskEl) {
   const index = tasksInTrash.findIndex(
     ({ name }) => name === taskEl.textContent.toLowerCase(),
   );
-  console.log(tasksInTrash, taskEl)
+  console.log(tasksInTrash, taskEl);
   tasksInTrash.splice(index, 1);
   taskEl.remove();
 }
@@ -164,7 +177,7 @@ function restoreTask(taskEl) {
     ({ name }) => name === taskEl.textContent.toLowerCase(),
   );
   addTask(taskEl.textContent);
-  selectTask(taskEl.textContent, true)
+  selectTask(taskEl.textContent, true);
   tasksInTrash.splice(index, 1);
   restoreTrashList.removeChild(taskEl);
 }
@@ -275,19 +288,25 @@ document.addEventListener("mousemove", (e) => {
   backShadow.style.top = y + "px";
 });
 
-const restoreTrashContainer = document.getElementById("restore-trash");
-const restoreTrashIcon = document.getElementById("restore-trash__icon");
-const restoreTrashList = document.getElementById("restore-trash__list");
+const restoreTrashContainer = document.getElementById("trash-container");
+const restoreTrashIcon = document.getElementById("trash__icon");
+const restoreTrashList = document.getElementById("trash__list");
 
-function restoreTrashListDisplay(list) {
+function restoreTrashListDisplay(controlEl, list) {
+  if (controlEl.getAttribute("aria-expanded") === "false")
+    controlEl.setAttribute("aria-expanded", "true");
+  else controlEl.setAttribute("aria-expanded", "false");
   list.style.display = list.style.display === "block" ? "none" : "block";
 }
 
 activateOnEnter(restoreTrashIcon, () =>
-  restoreTrashListDisplay(restoreTrashList),
+  restoreTrashListDisplay(restoreTrashIcon, restoreTrashList),
 );
 restoreTrashIcon.addEventListener("click", () =>
-  restoreTrashListDisplay(restoreTrashList),
+  restoreTrashListDisplay(restoreTrashIcon, restoreTrashList),
 );
 
-addTask("Test");
+addTask(
+  "Planned features",
+  "Possibility of renaming\nRestore task with description\nOn/off notificationes\nClean and understandable code",
+);
