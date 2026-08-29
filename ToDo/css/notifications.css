@@ -1,0 +1,61 @@
+:root {
+  --success-bg-color: #007a04;
+  --success-text-color: #e4e4e4;
+
+  --error-bg-color: #940000;
+  --error-text-color: #c4ffff;
+
+  --warning-bg-color: #737d00;
+  --warning-text-color: #e4e4e4;
+
+  --info-bg-color: #008777;
+  --info-text-color: #f9e3cb;
+}
+.notification--success ::selection {
+  background: #7f5e0a;
+  color: #f0f0f0;
+}
+
+.notification {
+  border-radius: 2em;
+  position: fixed;
+  left: 1%;
+  top: 2%;
+  padding: 1.5em 2em;
+  min-width: 25dvw;
+  max-width: 35dvw;
+  transition: transform 0.5s ease;
+  transform: translateX(-110%);
+  box-shadow: -5px -5px 20px 3px var(--bg-color-level-1) inset;
+}
+
+.notification__type {
+  margin: 0;
+  margin-bottom: 0.4em;
+}
+
+.notification__message {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.notification--success {
+  background: var(--success-bg-color);
+  color: var(--success-text-color);
+  /* z-index: 2; */
+}
+.notification--error {
+  background: var(--error-bg-color);
+  color: var(--error-text-color);
+  /* z-index: 4; */
+}
+.notification--warning {
+  background: var(--warning-bg-color);
+  color: var(--warning-text-color);
+  /* z-index: 3; */
+}
+.notification--info {
+  background: var(--info-bg-color);
+  color: var(--info-text-color);
+  /* z-index: 1; */
+}

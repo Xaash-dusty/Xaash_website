@@ -3,23 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="./method-draw-image.svg" type="image/svg">
-    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="./images/method-draw-image.svg" type="image/svg" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/notifications.css" />
     <title>ToDo List</title>
   </head>
   <body>
-    <main id="main__content">
-
-      <section id="section__tasks">
-        <h2 id="tasks__title"><span>T</span><span>a</span><span>s</span><span>k</span><span>s</span></h2>
-        <ul id="tasks__list" role="list">
-          <!-- <li class="list__item">text<img role="button" src="./basket_2.svg" class="item__btn-del"></li> -->
-        </ul>
+    <main>
+      <section id="tasks-container">
+        <h2 id="tasks__title">
+          <span>T</span><span>a</span><span>s</span><span>k</span><span>s</span>
+        </h2>
+        <ul id="tasks__list"></ul>
       </section>
 
-      <section id="section__control">
+      <section id="control-container">
         <div id="control__header">
-          <img src="./add_3.svg" id="control__add-icon" role="button"></img>
+          <img
+            id="control__add-icon"
+            src="./images/add_3.svg"
+            role="button"
+            tabindex="0"
+          />
         </div>
 
         <div id="control__addition-tasks">
@@ -34,19 +40,31 @@
 
         <div id="control__task-content">
           <h2 id="task-content__name">Name</h2>
-          <textarea id="task-content__description" aria-label="Task description" placeholder="Write a description"></textarea>
+          <textarea
+            id="task-content__description"
+            aria-label="Task description"
+            placeholder="Write a description"
+          ></textarea>
           <button id="task-content__confirm" disabled>Confirm Changes</button>
         </div>
       </section>
 
       <div id="trash-container">
-        <img id="trash__icon" src="./restore_from_trash_2.svg" alt="Restore From Trash" role='button' tabindex="0" aria-controls="trash__list" aria-expanded="false">
+        <img
+          id="trash__icon"
+          src="./images/restore_from_trash_2.svg"
+          alt="Restore From Trash"
+          role="button"
+          tabindex="0"
+          aria-controls="trash__list"
+          aria-expanded="false"
+        />
         <ul id="trash__list"></ul>
       </div>
 
       <div id="back-shadow"></div>
     </main>
 
-    <script src="script.js"></script>
+    <script type="module" src="./js/script.js"></script>
   </body>
 </html>
